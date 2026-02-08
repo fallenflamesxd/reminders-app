@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reminders App</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📝 Reminders App</h1>
+        </header>
+
+        <main>
+            <!-- Sidebar with Form -->
+            <aside class="sidebar">
+                <div class="form-section">
+                    <h2>Add Reminder</h2>
+                    <form id="reminderForm">
+                        <div class="form-group">
+                            <label for="eventInput">Event</label>
+                            <input type="text" id="eventInput" placeholder="e.g., Team Meeting" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="descriptionInput">Description</label>
+                            <textarea id="descriptionInput" placeholder="Add details..." rows="3"></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="dateTimeInput">Date & Time</label>
+                            <input type="datetime-local" id="dateTimeInput" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="remarksInput">Remarks</label>
+                            <textarea id="remarksInput" placeholder="Any additional notes..." rows="2"></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="hashtagInput">Hashtags</label>
+                            <input type="text" id="hashtagInput" placeholder="e.g., #work #urgent" >
+                            <small>Separate with spaces</small>
+                        </div>
+
+                        <button type="submit" class="btn-submit">Add Reminder</button>
+                    </form>
+                </div>
+
+                <!-- Data Management Section -->
+                <div class="data-section">
+                    <h2>Backup & Restore</h2>
+                    <button id="exportBtn" class="btn-secondary-full">📥 Export Reminders</button>
+                    <label for="importFile" class="btn-secondary-full import-label">
+                        📤 Import Reminders
+                        <input type="file" id="importFile" accept=".json" style="display: none;">
+                    </label>
+                </div>
+            </aside>
+
+            <!-- Main Content Area -->
+            <section class="main-content">
+                <!-- View Toggle -->
+                <div class="view-controls">
+                    <button class="view-btn active" data-view="cards">🎴 Cards</button>
+                    <button class="view-btn" data-view="timeline">📅 Timeline</button>
+                </div>
+
+                <!-- Navigation Controls -->
+                <div class="nav-controls">
+                    <div class="period-selector">
+                        <button id="prevBtn" class="nav-arrow">← Prev</button>
+                        <div class="period-info">
+                            <select id="periodSelect">
+                                <option value="week">Week</option>
+                                <option value="month">Month</option>
+                                <option value="year">Year</option>
+                            </select>
+                            <span id="periodDisplay"></span>
+                        </div>
+                        <button id="nextBtn" class="nav-arrow">Next →</button>
+                    </div>
+
+                    <div class="filter-controls">
+                        <input type="text" id="hashtagFilter" placeholder="Filter by #hashtag...">
+                        <button id="clearFilterBtn" class="btn-secondary">Clear</button>
+                    </div>
+                </div>
+
+                <!-- Reminders Display Area -->
+                <div id="remindersContainer" class="reminders-container cards-view">
+                    <div class="empty-state">
+                        <p>No reminders yet. Add one to get started!</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
